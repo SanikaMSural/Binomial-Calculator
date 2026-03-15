@@ -1,0 +1,55 @@
+#include<stdio.h>
+float powr(float p, int q)
+{
+    float sol=1;
+    for(int i=0;i<q;i++)
+    {
+        sol*=p;
+    }
+    return sol;
+}
+int fact(int n)
+{
+    if(n==1 || n==0)
+        return 1;
+    return n*fact(n-1);
+}
+float comb(int n, int r)
+{
+    float res=fact(n)/(fact(r)*fact(n-r));
+    return res;
+}
+float bin(float a,float b,int n,float x,float y)
+{
+    float sol=0;
+    for(int r=0;r<=n;r++)
+    {
+        sol+=comb(n,r)*powr((a*x),(n-r))*powr((b*y),r);
+    }
+    return sol;
+}
+
+int main()
+{
+    int n;
+    float a,b;
+    printf("enter a and b values: ");
+    scanf("%f %f",&a,&b);
+    printf("enter n(power): ");
+    scanf("%d",&n);
+    for(int r=0;r<=n;r++)
+    {
+        if(r<n)
+            printf("(%dC%d)(%.0fx^%d)*(%.0fy^%d)+",n,r,a,n-r,b,r);
+        else
+            printf("(%dC%d)(%.0fx^%d)*(%.0fy^%d)\n",n,r,a,n-r,b,r);
+        /*if(r<n)
+            printf("%.2f*(x^%d)*(y^%d)+",comb(n,r)*powr(a,n-r)*powr(b,r),n-r,r);
+        else
+            printf("%.2f*(x^%d)*(y^%d)\n",comb(n,r)*powr(a,n-r)*powr(b,r),n-r,r);*/
+    }
+    float x,y;
+    printf("enter x and y values: ");
+    scanf("%f %f",&x,&y);
+    printf("%.2f",bin(a,b,n,x,y));
+}
